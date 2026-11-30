@@ -1,0 +1,48 @@
+
+[
+  {
+    "name": "Web Development",
+    "slug": "web-development",
+    "category": "Development",
+    "description": "Professional website development services for businesses.",
+    "price": 25000,
+    "duration": "2 weeks",
+    "featured": true
+  },
+  {
+    "name": "Mobile App Development",
+    "slug": "mobile-app-development",
+    "category": "Development",
+    "description": "Mobile application development for Android and iOS.",
+    "price": 40000,
+    "duration": "4 weeks",
+    "featured": true
+  },
+  {
+    "name": "UI UX Design",
+    "slug": "ui-ux-design",
+    "category": "Design",
+    "description": "User-friendly interface and experience design.",
+    "price": 15000,
+    "duration": "1 week",
+    "featured": false
+  },
+  {
+    "name": "SEO Optimization",
+    "slug": "seo-optimization",
+    "category": "Marketing",
+    "description": "Improve website visibility through search engine optimization.",
+    "price": 10000,
+    "duration": "2 weeks",
+    "featured": false
+  },
+  {
+    "name": "Digital Marketing",
+    "slug": "digital-marketing",
+    "category": "Marketing",
+    "description": "Digital marketing services to grow your business online.",
+    "price": 20000,
+    "duration": "1 month",
+    "featured": true
+  }
+]
