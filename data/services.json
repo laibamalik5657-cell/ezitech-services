@@ -7,7 +7,8 @@
     "description": "Professional website development services for businesses.",
     "price": 25000,
     "duration": "2 weeks",
-    "featured": true
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
   },
   {
     "name": "Mobile App Development",
@@ -16,8 +17,8 @@
     "description": "Mobile application development for Android and iOS.",
     "price": 40000,
     "duration": "4 weeks",
-    "featured": true
-  },
+    "featured": true,
+"image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80"  },
   {
     "name": "UI UX Design",
     "slug": "ui-ux-design",
@@ -25,7 +26,8 @@
     "description": "User-friendly interface and experience design.",
     "price": 15000,
     "duration": "1 week",
-    "featured": false
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80"
   },
   {
     "name": "SEO Optimization",
@@ -34,7 +36,8 @@
     "description": "Improve website visibility through search engine optimization.",
     "price": 10000,
     "duration": "2 weeks",
-    "featured": false
+    "featured": false,
+    "image": "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=900&q=80"
   },
   {
     "name": "Digital Marketing",
@@ -43,6 +46,8 @@
     "description": "Digital marketing services to grow your business online.",
     "price": 20000,
     "duration": "1 month",
-    "featured": true
+    "featured": true,
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
   }
 ]
+ 

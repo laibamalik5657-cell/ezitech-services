@@ -3,23 +3,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
-type Service = {
-  _id: string;
-  name: string;
-  slug: string;
-  category: string;
-  description: string;
-  price: number;
-  duration: string;
-  featured: boolean;
-};
+import ServiceCard, { type Service } from "@/app/components/ServiceCard";
 
 export default function ServicesPage() {
   const [services, setServices] = useState<Service[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     const fetchServices = async () => {
@@ -48,11 +39,12 @@ export default function ServicesPage() {
     const timer = setTimeout(fetchServices, 300);
 
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, retryCount]);
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-12">
       <div className="mx-auto max-w-6xl">
+
         <Link
           href="/"
           className="mb-6 inline-block text-blue-600 hover:underline"
@@ -80,16 +72,47 @@ export default function ServicesPage() {
           />
         </div>
 
-        {loading && (
-          <p className="py-10 text-center text-gray-600">
-            Loading services...
-          </p>
+        {search.trim() && !loading && !error && (
+          <div className="relative mx-auto -mt-8 mb-8 max-w-xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+            {services.length > 0 ? (
+              services.slice(0, 5).map((service) => (
+                <Link
+                  key={service._id}
+                  href={`/services/${service.slug}`}
+                  className="block border-b border-gray-100 px-5 py-3 text-gray-800 transition hover:bg-blue-50 hover:text-blue-600 last:border-b-0"
+                >
+                  {service.name}
+                </Link>
+              ))
+            ) : (
+              <p className="px-5 py-3 text-sm text-gray-500">
+                No suggestions found.
+              </p>
+            )}
+          </div>
         )}
 
-        {error && (
-          <p className="py-10 text-center text-red-600">
-            {error}
-          </p>
+
+        {loading && (
+          <div className="flex flex-col items-center py-10">
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+            <p className="mt-3 text-gray-600">
+              Loading services...
+            </p>
+          </div>
+        )}
+
+        {!loading && error && (
+          <div className="py-10 text-center">
+            <p className="mb-4 text-red-600">{error}</p>
+
+            <button
+              onClick={() => setRetryCount((count) => count + 1)}
+              className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
+            >
+              Try Again
+            </button>
+          </div>
         )}
 
         {!loading && !error && services.length === 0 && (
@@ -101,48 +124,14 @@ export default function ServicesPage() {
         {!loading && !error && services.length > 0 && (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <div
+              <ServiceCard
                 key={service._id}
-                className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                {service.featured && (
-                  <span className="mb-3 inline-block rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
-                    Featured
-                  </span>
-                )}
-
-                <p className="mb-2 text-sm font-medium text-blue-600">
-                  {service.category}
-                </p>
-
-                <h2 className="mb-3 text-xl font-bold text-gray-900">
-                  {service.name}
-                </h2>
-
-                <p className="mb-5 text-sm leading-6 text-gray-600">
-                  {service.description}
-                </p>
-
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-lg font-bold text-gray-900">
-                    PKR {service.price.toLocaleString()}
-                  </span>
-
-                  <span className="text-sm text-gray-500">
-                    {service.duration}
-                  </span>
-                </div>
-
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="block rounded-lg bg-blue-600 px-4 py-3 text-center font-medium text-white hover:bg-blue-700"
-                >
-                  View Details
-                </Link>
-              </div>
+                service={service}
+              />
             ))}
           </div>
         )}
+
       </div>
     </main>
   );
